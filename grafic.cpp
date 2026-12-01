@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include <deque>
 #include <cmath>
+#include <vector>
 
 namespace {
     const int cell_size = 44;
@@ -60,8 +61,8 @@ void drawMap(
     int playerX,
     int playerY,
     bool isPlayerAlive,
-    bool isLiana,
     bool isNight,
+    bool isLiana,
     const std::vector<Griver>& grivers,
     int level,
     const std::vector<bool>& collectedMaps
@@ -215,7 +216,7 @@ void drawDeathScreen(const std::string& reason) {
     EndDrawing();
 }
 
-void drawLockedSectorScreen(const std::vector<bool>& collectedMaps) {
+void drawLockedSector(const std::vector<bool>& collectedMaps) {
     BeginDrawing();
     ClearBackground(color_floor);
     DrawText("SECTOR 4 LOCKED", GetScreenWidth() / 2 - 170, 180, 36, color_griver);
