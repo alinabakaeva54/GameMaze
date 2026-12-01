@@ -2,6 +2,8 @@
 #include "raylib.h"
 #include <deque>
 #include <cmath>
+#include "sliderman.h"
+#include "architecture.h"
 
 namespace {
     const int cell_size = 44;
