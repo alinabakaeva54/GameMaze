@@ -7,29 +7,6 @@
 
 using namespace std;
 
-struct Level {
-    vector<string> map;
-    int startX, startY;
-};
-
-Level createLevel(const vector<string>& mapData) {
-    Level lvl;
-    lvl.map = mapData;
-    lvl.startX = 0; lvl.startY = 0;
-    for (int y = 0; y < lvl.map.size(); ++y) {
-        for (int x = 0; x < lvl.map[y].size(); ++x) {
-            if (lvl.map[y][x] == 'P') {
-                lvl.startX = x;
-                lvl.startY = y;
-                lvl.map[y][x] = ' ';
-            }
-        }
-    }
-    return lvl;
-}
-
-
-
 bool slidePlayer(const vector<string>& map, int& px, int& py, char dir) {
     int dx = 0, dy = 0;
     if (dir == 'W') dy = -1;
@@ -107,11 +84,10 @@ bool checkLianaDeath(const vector<string>& map, int px, int py) {
 
 int main() {
     initGrafic(900, 700);
-    initLevels();
 
     int currentLevel = 0;
     vector<bool> collectedMaps = { false, false, false };
-    int playerX, playerY;
+    int playerX = 0, playerY = 0;
     bool isPlayerAlive = true;
     bool isLiana = false;
     bool isNight = false;
@@ -120,9 +96,11 @@ int main() {
     int griverSpawnDelay = 5;
     vector<Griver> grivers;
 
+    vector<string> currentMap = {};
+
     auto resetLevel = [&]() {
-        playerX = levels[currentLevel].startX;
-        playerY = levels[currentLevel].startY;
+        playerX = 0;
+        playerY = 0;
         isPlayerAlive = true;
         isLiana = false;
         grivers.clear();
@@ -144,13 +122,13 @@ int main() {
         char move = getMoveInput();
         bool hasMoved = false;
 
-        if (move != 0) {
+        if (move != 0 && !currentMap.empty()) {
             int oldX = playerX;
             int oldY = playerY;
 
-            if (slidePlayer(levels[currentLevel].map, playerX, playerY, move)) {
+            if (slidePlayer(currentMap, playerX, playerY, move)) {
                 hasMoved = true;
-                isLiana = checkLianaDeath(levels[currentLevel].map, playerX, playerY);
+                isLiana = checkLianaDeath(currentMap, playerX, playerY);
 
                 if (abs(playerX - oldX) > 0 || abs(playerY - oldY) > 0) {
                     int stepX = (playerX > oldX) ? 1 : ((playerX < oldX) ? -1 : 0);
@@ -159,7 +137,7 @@ int main() {
                     int curY = oldY + stepY;
 
                     while (true) {
-                        drawMap(levels[currentLevel].map, curX, curY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
+                        drawMap(currentMap, curX, curY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
                         delayFrame(0.04f);
 
                         if (curX == playerX && curY == playerY) break;
@@ -171,15 +149,15 @@ int main() {
         }
 
         if (isLiana) {
-            drawMap(levels[currentLevel].map, playerX, playerY, true, true, isNight, grivers, currentLevel + 1, collectedMaps);
+            drawMap(currentMap, playerX, playerY, true, true, isNight, grivers, currentLevel + 1, collectedMaps);
             delayFrame(0.6f);
             isPlayerAlive = false;
             continue;
         }
 
-        checkItems(levels[currentLevel].map, playerX, playerY, collectedMaps, currentLevel + 1);
+        checkItems(currentMap, playerX, playerY, collectedMaps, currentLevel + 1);
 
-        if (levels[currentLevel].map[playerY][playerX] == 'E') {
+        if (!currentMap.empty() && currentMap[playerY][playerX] == 'E') {
             if (currentLevel == 3) {
                 drawWinScreen();
                 delayFrame(3.0f);
@@ -198,7 +176,7 @@ int main() {
                 grivers.push_back({ 1, 1 });
             }
 
-            moveGrivers(levels[currentLevel].map, grivers, playerX, playerY);
+            moveGrivers(currentMap, grivers, playerX, playerY);
 
             for (const auto& g : grivers) {
                 if (g.x == playerX && g.y == playerY) {
@@ -208,7 +186,9 @@ int main() {
             }
         }
 
-        drawMap(levels[currentLevel].map, playerX, playerY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
+        if (!currentMap.empty()) {
+            drawMap(currentMap, playerX, playerY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
+        }
         delayFrame(0.01f);
     }
 
