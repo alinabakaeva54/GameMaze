@@ -96,13 +96,16 @@ int main() {
     int griverSpawnDelay = 5;
     vector<Griver> grivers;
 
-    vector<string> currentMap = {};
+    vector<LevelData> levels = getLevels();
+    vector<string> currentMap;
 
     auto resetLevel = [&]() {
-        playerX = 0;
-        playerY = 0;
+        currentMap = levels[currentLevel].map;
+        playerX = levels[currentLevel].startX;
+        playerY = levels[currentLevel].startY;
         isPlayerAlive = true;
         isLiana = false;
+        isNight = false;
         grivers.clear();
         moveCounter = 0;
         };
