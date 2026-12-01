@@ -1,3 +1,4 @@
+#include "grafic.h"
 initGrafic(int windowWidth, int windowHeight)
 Инициализация окна игры.
 

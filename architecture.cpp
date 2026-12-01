@@ -1,4 +1,5 @@
 #include "architecture.h"
+#include "grafic.h"
 
 std::vector<LevelData> getLevels() {
     std::vector<LevelData> levels;

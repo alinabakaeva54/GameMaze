@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <string>
+#include "grafic.h"
 
 // Настройки ночи для уровня
 struct NightSettings {

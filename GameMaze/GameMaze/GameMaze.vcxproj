@@ -139,11 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\architecture.cpp" />
     <ClCompile Include="..\..\grafic.cpp" />
     <ClCompile Include="..\..\main.cpp" />
+    <ClCompile Include="..\..\sliderman.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\architecture.h" />
     <ClInclude Include="..\..\grafic.h" />
+    <ClInclude Include="..\..\sliderman.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
