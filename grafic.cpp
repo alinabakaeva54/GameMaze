@@ -27,11 +27,14 @@ namespace {
     int prevPlayerX = -1;
     int prevPlayerY = -1;
     int prevLevel = -1;
+    Camera2D camera = { 0 };
+    bool isCameraInit = false;
 }
 void initGrafic(int windowWidth, int windowHeight) {
     InitWindow(windowWidth, windowHeight, "The Maze Runner: Tomb Edition");
     SetTargetFPS(60);
     trail.clear();
+    isCameraInit = false;
 }
 void cleanGrafic() {
     trail.clear();
@@ -72,7 +75,6 @@ void drawMap(
     }
     prevPlayerX = playerX;
     prevPlayerY = playerY;
-    prevLevel = level;
 
     for (auto& pt : trail) pt.alpha -= 0.045f;
     while (!trail.empty() && trail.front().alpha <= 0.0f) trail.pop_front();
@@ -112,10 +114,27 @@ void drawMap(
     }
 
     int mapRows = static_cast<int>(map.size());
-    int mapCols = mapRows > 0 ? static_cast<int>(map.size()) : 0;
-    int offsetX = (GetScreenWidth() - mapCols * cell_size) / 2;
-    int offsetY = 75 + (GetScreenHeight() - 75 - mapRows * cell_size) / 2;
-    if (offsetY < 75) offsetY = 75;
+    int offsetX = 0;
+    int offsetY = 0;
+
+    float targetX = playerX * cell_size + cell_size / 2.0f;
+    float targetY = playerY * cell_size + cell_size / 2.0f;
+
+    if (!isCameraInit || level != prevLevel) {
+        camera.target = { targetX, targetY };
+        isCameraInit = true;
+    }
+    else {
+        camera.target.x += (targetX - camera.target.x) * 0.15f;
+        camera.target.y += (targetY - camera.target.y) * 0.15f;
+    }
+
+    camera.offset = { GetScreenWidth() / 2.0f, (GetScreenHeight() + 60) / 2.0f };
+    camera.rotation = 0.0f;
+    camera.zoom = 1.6f; // Чем больше число, тем сильнее приближение
+
+    BeginMode2D(camera);
+    prevLevel = level;
 
     for (int y = 0; y < mapRows; ++y) {
         for (int x = 0; x < static_cast<int>(map[y].size()); ++x) {
@@ -156,10 +175,6 @@ void drawMap(
         DrawRectangleRounded({ (float)tx, (float)ty, (float)cell_size - 16, (float)cell_size - 16 }, 0.35f, 6, currentTrailColor);
     }
 
-    if (isNight) {
-        DrawRectangle(0, 61, GetScreenWidth(), GetScreenHeight() - 61, color_night);
-    }
-
     if (isPlayerAlive) {
         int plX = offsetX + playerX * cell_size + 6;
         int plY = offsetY + playerY * cell_size + 6;
@@ -182,7 +197,11 @@ void drawMap(
         DrawCircle(gx - 6, gy - 3, 3.0f, YELLOW);
         DrawCircle(gx + 6, gy - 3, 3.0f, YELLOW);
     }
+    EndMode2D();
 
+    if (isNight) {
+        DrawRectangle(0, 61, GetScreenWidth(), GetScreenHeight() - 61, color_night);
+    }
     EndDrawing();
 }
 
