@@ -92,9 +92,9 @@ int main() {
     bool isPlayerAlive = true;
     bool isLiana = false;
     bool isNight = false;
+    bool levelTriggered = false;
 
     int moveCounter = 0;
-    int griverSpawnDelay = 5;
     vector<Griver> grivers;
     float griverStepTimer = 0.0f;
     const float GRIVER_STEP_INTERVAL = 0.45f;
@@ -103,15 +103,27 @@ int main() {
     vector<string> currentMap;
 
     auto resetLevel = [&]() {
-        currentMap = levels[currentLevel].map;
-        playerX = levels[currentLevel].startX;
-        playerY = levels[currentLevel].startY;
+        const auto& lvl = levels[currentLevel];
+        currentMap = lvl.map;
+        playerX = lvl.startX;
+        playerY = lvl.startY;
         isPlayerAlive = true;
         isLiana = false;
-        isNight = false;
         grivers.clear();
         moveCounter = 0;
         griverStepTimer = 0.0f;
+
+        if (lvl.night.spawnAtPlayerStart) {
+            isNight = true;
+            levelTriggered = true;
+            for (int i = 0; i < lvl.night.grieverCount; ++i) {
+                grivers.push_back({ lvl.grieverSpawnX, lvl.grieverSpawnY });
+            }
+        }
+        else {
+            isNight = false;
+            levelTriggered = false;
+        }
         };
 
     resetLevel();
@@ -177,23 +189,40 @@ int main() {
             }
         }
 
-        if (hasMoved) {
-            moveCounter++;
-            if (moveCounter >= griverSpawnDelay && grivers.empty()) {
-                grivers.push_back({ 1, 1 });
+        const auto& lvl = levels[currentLevel];
+
+        if (lvl.night.enabled && !lvl.night.spawnAtPlayerStart && !levelTriggered) {
+            if (playerX == lvl.night.nightTriggerX && playerY == lvl.night.nightTriggerY) {
+                isNight = true;
+                levelTriggered = true;
+                for (int i = 0; i < lvl.night.grieverCount; ++i) {
+                    grivers.push_back({ lvl.grieverSpawnX, lvl.grieverSpawnY });
+                }
             }
         }
+
+        if (hasMoved) {
+            moveCounter++;
+        }
+
+        bool canGriversMove = !grivers.empty();
+        if (lvl.night.spawnAtPlayerStart && moveCounter < lvl.night.triggerAfterMoves) {
+            canGriversMove = false;
+        }
+
         float dt = 0.016f;
-        if (!grivers.empty()) {
+        if (canGriversMove) {
             griverStepTimer += dt;
             if (griverStepTimer >= GRIVER_STEP_INTERVAL) {
                 griverStepTimer = 0.0f;
                 moveGrivers(currentMap, grivers, playerX, playerY);
             }
+
             for (auto& g : grivers) {
-                if (g.fx < 0) { g.fx = (float)g.x;g.fy = (float)g.y; }
+                if (g.fx < 0) { g.fx = (float)g.x; g.fy = (float)g.y; }
                 g.fx += (g.x - g.fx) * 10.0f * dt;
                 g.fy += (g.y - g.fy) * 10.0f * dt;
+
                 if (g.x == playerX && g.y == playerY) {
                     isPlayerAlive = false;
                     break;
