@@ -4,6 +4,8 @@
 struct Griver {
 	int x;
 	int y;
+	float fx=-1.0f;
+	float fy=-1.0f;
 };
 void initGrafic(int windowWidth=900,int windowHeight =700);
 void cleanGrafic();
