@@ -96,6 +96,8 @@ int main() {
     int moveCounter = 0;
     int griverSpawnDelay = 5;
     vector<Griver> grivers;
+    float griverStepTimer = 0.0f;
+    const float GRIVER_STEP_INTERVAL = 0.45f;
 
     vector<LevelData> levels = getLevels();
     vector<string> currentMap;
@@ -109,6 +111,7 @@ int main() {
         isNight = false;
         grivers.clear();
         moveCounter = 0;
+        griverStepTimer = 0.0f;
         };
 
     resetLevel();
@@ -179,10 +182,18 @@ int main() {
             if (moveCounter >= griverSpawnDelay && grivers.empty()) {
                 grivers.push_back({ 1, 1 });
             }
-
-            moveGrivers(currentMap, grivers, playerX, playerY);
-
-            for (const auto& g : grivers) {
+        }
+        float dt = 0.016f;
+        if (!grivers.empty()) {
+            griverStepTimer += dt;
+            if (griverStepTimer >= GRIVER_STEP_INTERVAL) {
+                griverStepTimer = 0.0f;
+                moveGrivers(currentMap, grivers, playerX, playerY);
+            }
+            for (auto& g : grivers) {
+                if (g.fx < 0) { g.fx = (float)g.x;g.fy = (float)g.y; }
+                g.fx += (g.x - g.fx) * 10.0f * dt;
+                g.fy += (g.y - g.fy) * 10.0f * dt;
                 if (g.x == playerX && g.y == playerY) {
                     isPlayerAlive = false;
                     break;
