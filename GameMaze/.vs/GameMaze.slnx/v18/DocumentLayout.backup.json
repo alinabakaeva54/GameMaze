@@ -39,9 +39,9 @@
               "Title": "architecture.cpp",
               "DocumentMoniker": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\architecture.cpp",
               "RelativeDocumentMoniker": "..\\architecture.cpp",
-              "ToolTip": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\architecture.cpp",
-              "RelativeToolTip": "..\\architecture.cpp",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAACkAAAAVAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\architecture.cpp*",
+              "RelativeToolTip": "..\\architecture.cpp*",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAF0AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T20:38:02.947Z",
               "EditorCaption": ""
@@ -56,8 +56,7 @@
               "RelativeToolTip": "..\\sliderman.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAOYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-01T20:38:01.858Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T20:38:01.858Z"
             },
             {
               "$type": "Document",
@@ -69,8 +68,7 @@
               "RelativeToolTip": "..\\architecture.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-01T20:38:00.535Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T20:38:00.535Z"
             },
             {
               "$type": "Document",
