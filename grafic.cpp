@@ -2,7 +2,6 @@
 #include "raylib.h"
 #include <deque>
 #include <cmath>
-#include <vector>
 
 namespace {
     const int cell_size = 44;
@@ -82,37 +81,6 @@ void drawMap(
 
     BeginDrawing();
     ClearBackground(color_floor);
-
-    DrawRectangle(0, 0, GetScreenWidth(), 60, { 12, 14, 18, 255 });
-    DrawLine(0, 60, GetScreenWidth(), 60, color_wall);
-
-    DrawText(TextFormat("SECTOR %d", level), 25, 18, 24, RAYWHITE);
-    DrawText("MAPS:", 185, 20, 20, LIGHTGRAY);
-
-    int visibleSlots = (level > 3) ? 3 : level;
-    if (visibleSlots > static_cast<int>(collectedMaps.size())) {
-        visibleSlots = static_cast<int>(collectedMaps.size());
-    }
-
-    for (int i = 0; i < visibleSlots; ++i) {
-        int slotX = 260 + i * 52;
-        Rectangle slotRect = { static_cast<float>(slotX), 14.0f, 40.0f, 32.0f };
-        if (collectedMaps[i]) {
-            DrawRectangleRounded(slotRect, 0.3f, 6, color_map);
-            DrawText(TextFormat("%d", i + 1), slotX + 15, 20, 20, BLACK);
-        }
-        else {
-            DrawRectangleRoundedLines(slotRect, 0.3f, 6, DARKGRAY);
-            DrawText(TextFormat("%d", i + 1), slotX + 15, 20, 20, DARKGRAY);
-        }
-    }
-
-    if (isNight) {
-        DrawText("NIGHT", GetScreenWidth() - 115, 18, 24, { 130, 150, 255, 255 });
-    }
-    else {
-        DrawText("DAY", GetScreenWidth() - 95, 18, 24, color_map);
-    }
 
     int mapRows = static_cast<int>(map.size());
     int offsetX = 0;
@@ -204,6 +172,36 @@ void drawMap(
 
     if (isNight) {
         DrawRectangle(0, 61, GetScreenWidth(), GetScreenHeight() - 61, color_night);
+    }
+    DrawRectangle(0, 0, GetScreenWidth(), 60, { 12, 14, 18, 255 });
+    DrawLine(0, 60, GetScreenWidth(), 60, color_wall);
+
+    DrawText(TextFormat("SECTOR %d", level), 25, 18, 24, RAYWHITE);
+    DrawText("MAPS:", 185, 20, 20, LIGHTGRAY);
+
+    int visibleSlots = (level > 3) ? 3 : level;
+    if (visibleSlots > static_cast<int>(collectedMaps.size())) {
+        visibleSlots = static_cast<int>(collectedMaps.size());
+    }
+
+    for (int i = 0; i < visibleSlots; ++i) {
+        int slotX = 260 + i * 52;
+        Rectangle slotRect = { static_cast<float>(slotX), 14.0f, 40.0f, 32.0f };
+        if (collectedMaps[i]) {
+            DrawRectangleRounded(slotRect, 0.3f, 6, color_map);
+            DrawText(TextFormat("%d", i + 1), slotX + 15, 20, 20, BLACK);
+        }
+        else {
+            DrawRectangleRoundedLines(slotRect, 0.3f, 6, DARKGRAY);
+            DrawText(TextFormat("%d", i + 1), slotX + 15, 20, 20, DARKGRAY);
+        }
+    }
+
+    if (isNight) {
+        DrawText("NIGHT", GetScreenWidth() - 115, 18, 24, { 130, 150, 255, 255 });
+    }
+    else {
+        DrawText("DAY", GetScreenWidth() - 95, 18, 24, color_map);
     }
     EndDrawing();
 }
