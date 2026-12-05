@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="GameMaze/GameMaze.vcxproj" />
+  <Project Path="GameMaze/GameMaze.vcxproj" Id="53963159-394e-4dcf-95af-ea02323037c1" />
 </Solution>

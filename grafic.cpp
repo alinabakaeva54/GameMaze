@@ -2,8 +2,6 @@
 #include "raylib.h"
 #include <deque>
 #include <cmath>
-#include "sliderman.h"
-#include "architecture.h"
 
 namespace {
     const int cell_size = 44;
@@ -161,8 +159,10 @@ void drawMap(
     }
 
     for (const auto& g : grivers) {
-        int gx = offsetX + g.x * cell_size + cell_size / 2;
-        int gy = offsetY + g.y * cell_size + cell_size / 2;
+        float drawX = (g.fx < 0) ? (float)g.x : g.fx;
+        float drawY = (g.fy < 0) ? (float)g.y : g.fy;
+        int gx = offsetX + static_cast<int>(drawX * cell_size + cell_size / 2);
+        int gy = offsetY + static_cast<int>(drawY * cell_size + cell_size / 2);
         DrawCircle(gx, gy, cell_size * 0.38f, color_griver);
         DrawPolyLines({ (float)gx, (float)gy }, 6, cell_size * 0.42f, 30.0f, MAROON);
         DrawCircle(gx - 6, gy - 3, 3.0f, YELLOW);
@@ -216,7 +216,7 @@ void drawDeathScreen(const std::string& reason) {
     EndDrawing();
 }
 
-void drawLockedSectorScreen(const std::vector<bool>& collectedMaps) {
+void drawLockedSector(const std::vector<bool>& collectedMaps) {
     BeginDrawing();
     ClearBackground(color_floor);
     DrawText("SECTOR 4 LOCKED", GetScreenWidth() / 2 - 170, 180, 36, color_griver);
