@@ -6,16 +6,16 @@
 namespace {
     const int cell_size = 44;
 
-    const Color color_player = { 241, 196, 15, 255 };  
-    const Color color_floor = { 18, 20, 26, 255 };    
+    const Color color_player = { 56,189,248, 255 };  
+    const Color color_floor = { 14, 16, 22, 255 };    
     const Color color_trail = { 9, 10, 14, 255 };    
-    const Color color_grid = { 28, 31, 40, 255 };   
+    const Color color_grid = { 24, 27, 36, 255 };   
     const Color color_liana = { 46, 204, 113, 255 };  
     const Color color_exit = { 26, 188, 156, 255 }; 
     const Color color_griver = { 231, 76, 60, 255 };   
     const Color color_map = { 255, 215, 0, 255 };   
-    const Color color_wall = { 72, 78, 92, 255 };    
-    const Color color_wall_hi = { 105, 114, 132, 255 }; 
+    const Color color_wall = { 38, 42, 52, 255 };    
+    const Color color_wall_hi = { 54, 60, 74, 255 }; 
     const Color color_night = { 4, 6, 14, 165 };      
 
     struct TrailPoint {

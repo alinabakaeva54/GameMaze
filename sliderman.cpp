@@ -90,7 +90,7 @@ int main() {
     vector<bool> collectedMaps = { false, false, false };
     int playerX = 0, playerY = 0;
     bool isPlayerAlive = true;
-    bool isLiana = false;
+    bool isLiana = false; 
     bool isNight = false;
     bool levelTriggered = false;
 

@@ -96,8 +96,8 @@ std::vector<LevelData> getLevels() {
         "########################"
     };
     lvl3.startX = 4; lvl3.startY = 5;
-    lvl3.grieverSpawnX = 12; lvl3.grieverSpawnY = 12;
-    lvl3.night = {true, 0, 12, 12, 1, 0, false};
+    lvl3.grieverSpawnX =13 ; lvl3.grieverSpawnY = 15;
+    lvl3.night = {true, 0, 13, 15, 1, 0, false};
     levels.push_back(lvl3);
 
     // УРОВЕНЬ 4 — ПОЛНАЯ НОЧЬ. 3 гривера стоят на старте игрока.
