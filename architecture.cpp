@@ -4,11 +4,7 @@
 std::vector<LevelData> getLevels() {
     std::vector<LevelData> levels;
 
-    // ============================================================
     // УРОВЕНЬ 1 — ДЕНЬ. Без ночи и гриверов.
-    // Старт низ-право, выход верх-право, карта в центре.
-    // Лиана в тупике (не на пути).
-    // ============================================================
     LevelData lvl1;
     lvl1.map = {
         "#################",
@@ -42,16 +38,12 @@ std::vector<LevelData> getLevels() {
         "##########...@..#",
         "#################"
     };
-    lvl1.startX = 8; lvl1.startY = 8;
+    lvl1.startX = 13; lvl1.startY = 28;
     lvl1.grieverSpawnX = -1; lvl1.grieverSpawnY = -1;
     lvl1.night = {false, 0, 0, 0, 0, 0, false};
     levels.push_back(lvl1);
 
-    // ============================================================
     // УРОВЕНЬ 2 — НОЧЬ ПОЗЖЕ (у выхода).
-    // Старт верх-лево, выход низ-право, карта в центре.
-    // Ночь включается, когда игрок ПРОХОДИТ через (13, 13).
-    // ============================================================
     LevelData lvl2;
     lvl2.map = {
         "####################",
@@ -77,16 +69,12 @@ std::vector<LevelData> getLevels() {
         "#E##################",
         "####################"
     };
-    lvl2.startX = 0; lvl2.startY = 1;
+    lvl2.startX = 10; lvl2.startY = 4;
     lvl2.grieverSpawnX = 13; lvl2.grieverSpawnY = 13;
     lvl2.night = {true, 0, 13, 13, 1, 0, false};
     levels.push_back(lvl2);
 
-    // ============================================================
     // УРОВЕНЬ 3 — НОЧЬ С СЕРЕДИНЫ.
-    // Старт низ-лево, выход верх-лево, карта в центре.
-    // Ночь включается, когда игрок ПРОХОДИТ через (8, 10).
-    // ============================================================
     LevelData lvl3;
     lvl3.map = {
         "########################",
@@ -107,16 +95,12 @@ std::vector<LevelData> getLevels() {
         "############....########",
         "########################"
     };
-    lvl3.startX = 0; lvl3.startY = 17;
-    lvl3.grieverSpawnX = 8; lvl3.grieverSpawnY = 10;
-    lvl3.night = {true, 0, 8, 10, 1, 0, false};
+    lvl3.startX = 4; lvl3.startY = 5;
+    lvl3.grieverSpawnX = 12; lvl3.grieverSpawnY = 12;
+    lvl3.night = {true, 0, 12, 12, 1, 0, false};
     levels.push_back(lvl3);
 
-    // ============================================================
     // УРОВЕНЬ 4 — ПОЛНАЯ НОЧЬ. 3 гривера стоят на старте игрока.
-    // Через 5 ХОДОВ активируются и начинают преследовать.
-    // Карта не нужна.
-    // ============================================================
     LevelData lvl4;
     lvl4.map = {
         "###############",
@@ -165,9 +149,9 @@ std::vector<LevelData> getLevels() {
         "#..@..##......#",
         "###############"
     };
-    lvl4.startX = 1; lvl4.startY = 18;
-    lvl4.grieverSpawnX = 1; lvl4.grieverSpawnY = 18;
-    lvl4.night = {true, 5, 0, 0, 3, 0, true};
+    lvl4.startX = 3; lvl4.startY = 43;
+    lvl4.grieverSpawnX = 3; lvl4.grieverSpawnY = 43;
+    lvl4.night = {true, 5, 3, 43, 3, 0, true};
     levels.push_back(lvl4);
 
     return levels;
