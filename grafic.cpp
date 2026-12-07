@@ -6,7 +6,7 @@
 namespace {
     const int cell_size = 44;
 
-    const Color color_player = { 56,189,248, 255 };  
+    const Color color_player = { 107,118,72,255 };  
     const Color color_floor = { 14, 16, 22, 255 };    
     const Color color_trail = { 9, 10, 14, 255 };    
     const Color color_grid = { 24, 27, 36, 255 };   
@@ -143,18 +143,25 @@ void drawMap(
         currentTrailColor.a = static_cast<unsigned char>(210 * pt.alpha);
         DrawRectangleRounded({ (float)tx, (float)ty, (float)cell_size - 16, (float)cell_size - 16 }, 0.35f, 6, currentTrailColor);
     }
-
     if (isPlayerAlive) {
-        int plX = offsetX + playerX * cell_size + 6;
-        int plY = offsetY + playerY * cell_size + 6;
-        Rectangle playerRect = { (float)plX, (float)plY, (float)cell_size - 12, (float)cell_size - 12 };
+        int px = offsetX + playerX * cell_size;
+        int py = offsetY + playerY * cell_size;
 
         if (isLiana) {
+            Rectangle playerRect = { static_cast<float>(px + 6), static_cast<float>(py + 6), static_cast<float>(cell_size - 12), static_cast<float>(cell_size - 12) };
             DrawRectangleRounded(playerRect, 0.4f, 8, color_liana);
             DrawRectangleRoundedLines(playerRect, 0.4f, 8, DARKGREEN);
         }
         else {
-            DrawRectangleRounded(playerRect, 0.4f, 8, color_player);
+            Color skinColor = { 245, 200, 165, 255 };
+            Color hairColor = { 65, 45, 30, 255 };
+            Color shirtColor = color_player;
+            Color pantsColor = { 45, 55, 72, 255 };
+            DrawRectangle(px + 14, py + 4, 16, 4, hairColor);
+            DrawRectangle(px + 14, py + 8, 16, 10, skinColor);
+            DrawRectangle(px + 10, py + 18, 24, 13, shirtColor);
+            DrawRectangle(px + 13, py + 31, 7, 10, pantsColor);
+            DrawRectangle(px + 24, py + 31, 7, 10, pantsColor);
         }
     }
 

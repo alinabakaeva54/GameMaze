@@ -6,10 +6,10 @@
       "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\architecture.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\sliderman.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\grafic.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\grafic.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\sliderman.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{53963159-394E-4DCF-95AF-EA02323037C1}|GameMaze\\GameMaze.vcxproj|C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\grafic.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
@@ -41,14 +41,14 @@
               "RelativeDocumentMoniker": "..\\architecture.cpp",
               "ToolTip": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\architecture.cpp",
               "RelativeToolTip": "..\\architecture.cpp",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGMAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAUwJIAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T20:38:02.947Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "sliderman.cpp",
               "DocumentMoniker": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\sliderman.cpp",
               "RelativeDocumentMoniker": "..\\sliderman.cpp",
@@ -56,8 +56,7 @@
               "RelativeToolTip": "..\\sliderman.cpp",
               "ViewState": "AgIAADwAAAAAAAAAAAAAAFsAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-01T20:38:01.858Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T20:38:01.858Z"
             },
             {
               "$type": "Document",
@@ -97,13 +96,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "grafic.cpp",
               "DocumentMoniker": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\grafic.cpp",
               "RelativeDocumentMoniker": "..\\grafic.cpp",
               "ToolTip": "C:\\Users\\\u041A\u0430\u0440\u0438\u043D\u0430\\Documents\\GameMaze\\grafic.cpp",
               "RelativeToolTip": "..\\grafic.cpp",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAABEAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-25T16:48:26.19Z",
               "EditorCaption": ""
@@ -118,8 +117,7 @@
               "RelativeToolTip": "..\\grafic.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-25T16:34:37.51Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T16:34:37.51Z"
             }
           ]
         }
