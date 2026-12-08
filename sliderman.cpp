@@ -50,15 +50,21 @@ bool slidePlayer(const vector<string>& map, int& px, int& py, char dir) {
 
 void moveGrivers(const vector<string>& map, vector<Griver>& grivers, int playerX, int playerY) {
     for (auto& g : grivers) {
+        auto canMoveTo = [&](int x, int y) {
+            if (y < 0 || y >= (int)map.size()) return false;
+            if (x < 0 || x >= (int)map[y].size()) return false;
+            return map[y][x] != '#';
+            };
+
         if (g.x != playerX) {
             int dx = (playerX > g.x) ? 1 : -1;
-            if (g.x + dx >= 0 && g.x + dx < map[0].size() && map[g.y][g.x + dx] != '#') {
+            if (canMoveTo(g.x + dx, g.y)) {
                 g.x += dx;
             }
         }
         else if (g.y != playerY) {
             int dy = (playerY > g.y) ? 1 : -1;
-            if (g.y + dy >= 0 && g.y + dy < map.size() && map[g.y + dy][g.x] != '#') {
+            if (canMoveTo(g.x, g.y + dy)) {
                 g.y += dy;
             }
         }
@@ -139,14 +145,13 @@ int main() {
         }
 
         char move = getMoveInput();
-        bool hasMoved = false;
 
         if (move != 0 && !currentMap.empty()) {
             int oldX = playerX;
             int oldY = playerY;
 
             if (slidePlayer(currentMap, playerX, playerY, move)) {
-                hasMoved = true;
+                moveCounter++;
                 isLiana = checkLianaDeath(currentMap, playerX, playerY);
 
                 if (abs(playerX - oldX) > 0 || abs(playerY - oldY) > 0) {
@@ -202,25 +207,27 @@ int main() {
             }
         }
 
-        if (hasMoved) {
-            moveCounter++;
-        }
-
         bool canGriversMove = !grivers.empty();
         if (lvl.night.spawnAtPlayerStart && moveCounter < lvl.night.triggerAfterMoves) {
             canGriversMove = false;
         }
 
         float dt = 0.016f;
+
         if (canGriversMove) {
             griverStepTimer += dt;
+
             if (griverStepTimer >= GRIVER_STEP_INTERVAL) {
                 griverStepTimer = 0.0f;
                 moveGrivers(currentMap, grivers, playerX, playerY);
             }
 
             for (auto& g : grivers) {
-                if (g.fx < 0) { g.fx = (float)g.x; g.fy = (float)g.y; }
+                if (g.fx < 0) {
+                    g.fx = (float)g.x;
+                    g.fy = (float)g.y;
+                }
+
                 g.fx += (g.x - g.fx) * 10.0f * dt;
                 g.fy += (g.y - g.fy) * 10.0f * dt;
 
