@@ -1,57 +1,78 @@
-#initGrafic(int windowWidth, int windowHeight)
-Инициализация окна игры.
+#pragma once
 
-cleanGrafic()
-Закрытие окна и очистка ресурсов.
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cmath>
+#include <ctime>
 
-isWindowOpen()
-Возвращает true, если окно открыто(условие для главного цикла).
+using namespace std;
+const int   WINDOW_WIDTH = 900;
+const int   WINDOW_HEIGHT = 700;
 
-getMoveInput()
-Считывает нажатия клавиш(W, A, S, D или стрелки).Возвращает 'W', 'A', 'S', 'D' или 0.
+const float GRIVER_STEP_INTERVAL = 0.45f;
+const float FRAME_DT = 0.016f;
+const float PLAYER_STEP_DELAY = 0.04f;
+const float LIANA_DEATH_DELAY = 0.6f;
+const float DEATH_SCREEN_DELAY = 2.0f;
+const float WIN_SCREEN_DELAY = 3.0f;
+const float MAIN_LOOP_DELAY = 0.01f;
+const float GRIVER_SMOOTH_FACTOR = 10.0f;
 
-delayFrame(float seconds)
-Пауза на указанное количество секунд(для анимации).
+const int   TOTAL_LEVELS = 4;
+const int   TOTAL_MAPS = 3;
+const char  TILE_WALL = '#';
+const char  TILE_LIANA = 'L';
+const char  TILE_MAP = 'M';
+const char  TILE_EXIT = 'E';
+const char  TILE_EMPTY = ' ';
+struct Griver {
+    int   x;
+    int   y;
+    float fx;
+    float fy;
+};
 
-drawMap(const vector<string>&map, int playerX, int playerY, bool isPlayerAlive, bool isLiana, bool isNight, const vector<Griver>&grivers, int level, const vector<bool>&collectedMaps)
-Отрисовывает один кадр игры(карту, игрока, гриверов, интерфейс).
+struct NightConfig {
+    bool enabled;
+    bool spawnAtPlayerStart;
+    int  grieverCount;
+    int  nightTriggerX;
+    int  nightTriggerY;
+    int  triggerAfterMoves;
+};
 
-drawDeathScreen(const string & reason)
-Показывает экран поражения с указанной причиной смерти.
+struct LevelData {
+    vector<string> map;
+    int            startX;
+    int            startY;
+    int            grieverSpawnX;
+    int            grieverSpawnY;
+    NightConfig    night;
+};
+void initGrafic(int w, int h);
+void cleanGrafic();
+bool isWindowOpen();
+char getMoveInput();
+void delayFrame(float seconds);
 
-drawLockedSectorScreen(const vector<bool>&collectedMaps)
-Показывает экран блокировки 4 - го уровня(если собраны не все карты).
+void drawMap(const vector<string>& map,
+    int px, int py,
+    bool isPlayerAlive, bool isNight,bool isLiana,
+    const vector<Griver>& grivers,
+    int levelNumber,
+    const vector<bool>& collectedMaps);
 
-drawWinScreen()
-Показывает финальный экран победы.
+void drawDeathScreen(const string& message);
+void drawWinScreen();
+vector<LevelData> getLevels();
+bool slidePlayer(const vector<string>& map, int& px, int& py, char dir);
 
+void moveGrivers(const vector<string>& map,
+    vector<Griver>& grivers,
+    int playerX, int playerY);
 
-bool slidePlayer(const vector<string>&map, int& px, int& py, char dir)
-Двигает игрока в заданном направлении до стены или лианы.
-Возвращает true, если игрок сдвинулся, иначе false.
+void checkItems(vector<string>& map, int px, int py,
+    vector<bool>& collectedMaps, int level);
 
-void moveGrivers(const vector<string>& map, vector<Griver>& grivers, int playerX, int playerY)
-Двигает всех гриверов по направлению к игроку(по одной оси за шаг).
-
-void checkItems(vector<string>& map, int px, int py, vector<bool>& collectedMaps, int level)
-Проверяет, стоит ли игрок на клетке с картой('M').Если да — собирает её и обновляет collectedMaps.
-
-bool checkLianaDeath(const vector<string>& map, int px, int py)
-Проверяет, стоит ли игрок на клетке с лианой('L').Возвращает true, если да.
-
-int main()
-Главная функция.Содержит игровой цикл, инициализацию, обработку ввода, логику и вызовы отрисовки.
-
-struct Griver { int x; int y; };
-Координаты гривера(объявлена в grafic.h).
-
-int currentLevel            — текущий уровень(0 - 3).
-vector<bool> collectedMaps  — статус собранных карт(3 элемента).
-int playerX, playerY        — координаты игрока.
-bool isPlayerAlive          — жив ли игрок.
-bool isLiana                — столкнулся ли игрок с лианой.
-bool isNight                — ночь или день.
-int moveCounter             — счётчик ходов.
-int griverSpawnDelay        — задержка перед появлением гривера(5 ходов).
-vector<Griver> grivers      — список активных гриверов.
-vector<string> currentMap   — текущая карта уровня.
+bool checkLianaDeath(const vector<string>& map, int px, int py);

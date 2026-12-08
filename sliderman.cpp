@@ -156,7 +156,7 @@ int main() {
                     int curY = oldY + stepY;
 
                     while (true) {
-                        drawMap(currentMap, curX, curY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
+                        drawMap(currentMap, curX, curY, isPlayerAlive, isNight, isLiana, grivers, currentLevel + 1, collectedMaps);
                         delayFrame(0.04f);
 
                         if (curX == playerX && curY == playerY) break;
@@ -231,7 +231,7 @@ int main() {
         }
 
         if (!currentMap.empty()) {
-            drawMap(currentMap, playerX, playerY, isPlayerAlive, isLiana, isNight, grivers, currentLevel + 1, collectedMaps);
+            drawMap(currentMap, playerX, playerY, isPlayerAlive, isNight, isLiana, grivers, currentLevel + 1, collectedMaps);
         }
         delayFrame(0.01f);
     }
