@@ -196,7 +196,6 @@ int main() {
         }
 
         const auto& lvl = levels[currentLevel];
-
         if (lvl.night.enabled && !lvl.night.spawnAtPlayerStart && !levelTriggered) {
             if (playerX == lvl.night.nightTriggerX && playerY == lvl.night.nightTriggerY) {
                 isNight = true;
@@ -206,7 +205,6 @@ int main() {
                 }
             }
         }
-
         bool canGriversMove = !grivers.empty();
         if (lvl.night.spawnAtPlayerStart && moveCounter < lvl.night.triggerAfterMoves) {
             canGriversMove = false;
