@@ -58,7 +58,7 @@ void delayFrame(float seconds);
 
 void drawMap(const vector<string>& map,
     int px, int py,
-    bool isPlayerAlive, bool isNight,bool isLiana,
+    bool isPlayerAlive, bool isNight, bool isLiana,
     const vector<Griver>& grivers,
     int levelNumber,
     const vector<bool>& collectedMaps);
