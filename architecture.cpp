@@ -70,8 +70,8 @@ std::vector<LevelData> getLevels() {
         "####################"
     };
     lvl2.startX = 10; lvl2.startY = 4;
-    lvl2.grieverSpawnX = 13; lvl2.grieverSpawnY = 13;
-    lvl2.night = {true, 0, 13, 13, 1, 0, false};
+    lvl2.grieverSpawnX = 16; lvl2.grieverSpawnY = 17;
+    lvl2.night = {true, 0, 16, 17, 1, 5, false};
     levels.push_back(lvl2);
 
     // УРОВЕНЬ 3 — НОЧЬ С СЕРЕДИНЫ.
@@ -96,8 +96,8 @@ std::vector<LevelData> getLevels() {
         "########################"
     };
     lvl3.startX = 4; lvl3.startY = 5;
-    lvl3.grieverSpawnX = 12; lvl3.grieverSpawnY = 12;
-    lvl3.night = {true, 0, 12, 12, 1, 0, false};
+    lvl3.grieverSpawnX = 14 ; lvl3.grieverSpawnY = 13;
+    lvl3.night = {true, 0, 14, 13, 1, 5, false};
     levels.push_back(lvl3);
 
     // УРОВЕНЬ 4 — ПОЛНАЯ НОЧЬ. 3 гривера стоят на старте игрока.
@@ -150,8 +150,8 @@ std::vector<LevelData> getLevels() {
         "###############"
     };
     lvl4.startX = 3; lvl4.startY = 43;
-    lvl4.grieverSpawnX = 3; lvl4.grieverSpawnY = 43;
-    lvl4.night = {true, 5, 3, 43, 3, 0, true};
+    lvl4.grieverSpawnX = 1; lvl4.grieverSpawnY = 43;
+    lvl4.night = {true, 5, 3, 43, 1, 0, true};
     levels.push_back(lvl4);
 
     return levels;
